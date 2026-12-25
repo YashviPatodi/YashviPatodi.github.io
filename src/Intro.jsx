@@ -6,7 +6,7 @@ const KEY = 'met-yashvi';
 /** True once this visitor has been through the introduction. */
 export const met = () => { try { return !!localStorage.getItem(KEY); } catch { return false; } };
 
-/** The first thing a new visitor sees. `titled` plays the opening title before the page. */
+/** The first thing a new visitor sees. `titled` plays the opening title before the page; a click or a key moves past it. */
 export default function Intro({titled, onLeave, onDone}) {
   const [title, setTitle] = useState(titled && !calm.matches), [leaving, setLeaving] = useState(false), box = useRef(null);
   const leave = () => { try { localStorage.setItem(KEY, '1'); } catch { /* Private window: they will simply meet again. */ } onLeave(); setLeaving(true); };
@@ -16,9 +16,9 @@ export default function Intro({titled, onLeave, onDone}) {
   useEffect(() => { if (leaving) { const t = setTimeout(onDone, calm.matches ? 0 : 560); return () => clearTimeout(t); } }, [leaving]);
 
   return (
-    <div className={`intro ${leaving ? 'leaving' : ''}`} role="dialog" aria-modal="true" aria-label="About Yashvi Patodi" tabIndex={-1} ref={box} onKeyDown={e => { if (e.key === 'Escape') leave(); }}>
+    <div className={`intro ${leaving ? 'leaving' : ''}`} role="dialog" aria-modal="true" aria-label="About Yashvi Patodi" tabIndex={-1} ref={box} onClick={title ? () => setTitle(false) : undefined} onKeyDown={e => { if (title ? ['Escape', 'Enter', ' '].includes(e.key) : e.key === 'Escape') { e.preventDefault(); if (title) setTitle(false); else leave(); } }}>
       {titled && !calm.matches && <div className="title" aria-hidden={!title}><p>You’re watching<strong>Yashvi Patodi</strong></p></div>}
-      {title ? <button className="skip" onClick={leave}>Skip</button> : (
+      {!title && (
         <div className={`about ${titled ? 'opens' : ''}`}>
           <p className="name">Yashvi Patodi, AI/ML engineer</p>
           <h1><span>I teach computers</span> <span>to pay attention.</span></h1>
