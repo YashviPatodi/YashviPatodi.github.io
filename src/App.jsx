@@ -5,7 +5,7 @@ import Intro, {met} from './Intro.jsx';
 import Notes from './Notes.jsx';
 import Stage from './Stage.jsx';
 import {Wave} from './Wave.jsx';
-import {music, wake} from './music.js';
+import {music, ready, wake} from './music.js';
 import {LINKEDIN, LOBBY, PROJECTS, calm} from './projects.js';
 
 const QUIET = 'no-music';
@@ -24,6 +24,10 @@ export default function App() {
     hello(); addEventListener('pointerup', first); addEventListener('click', first);
     return () => { removeEventListener('pointerup', first); removeEventListener('click', first); };
   }, [intro, awake, wanted]);
+  // Songs load ahead: the home song during the introduction, a project's when someone reaches for it.
+  useEffect(() => { if (wanted) ready('lobby'); }, []);
+  const reach = e => { const id = wanted && (e.target.closest?.('[data-id]')?.dataset.id || (e.target.closest?.('.fan') && document.querySelector('.front')?.dataset.cover)); if (id) ready(id); };
+
   const setSound = on => {
     try { if (on) localStorage.removeItem(QUIET); else localStorage.setItem(QUIET, '1'); } catch { /* Private window: the choice lasts for this visit. */ }
     setWanted(on); if (on) hello();
@@ -46,7 +50,7 @@ export default function App() {
 
   return (<>
     {intro && <Intro titled={intro === 'first'} onLeave={() => { if (wanted) hello(); }} onDone={() => setIntro(null)} />}
-    <div inert={!!intro} className={`app ${running ? 'running' : ''} ${sound ? 'loud' : ''}`} style={{'--room': look.room, '--ink': look.ink}}>
+    <div inert={!!intro} onPointerOver={reach} onFocus={reach} className={`app ${running ? 'running' : ''} ${sound ? 'loud' : ''}`} style={{'--room': look.room, '--ink': look.ink}}>
       <main>
         <section className="player" ref={top} tabIndex={-1} aria-label="The album">
           <div className="grooves" aria-hidden="true" />
