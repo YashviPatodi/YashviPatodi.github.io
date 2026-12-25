@@ -42,9 +42,9 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
 .stage { min-width: 0; min-height: 0; border-radius: 10px; }
 .lobby { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #ff7a5c; color: #1b1147; border-radius: 10px; overflow: clip; }
 .hello { padding: clamp(18px, 3.4vh, 36px) clamp(20px, 3vw, 44px) 0; }
-.hello h1 { font-size: clamp(56px, min(9.4vw, 17vh), 150px); line-height: .92; margin: 0 0 .12em; letter-spacing: -.02em; white-space: nowrap; }
+.hello h1 { font-size: clamp(48px, min(7.4vw, 17vh), 122px); line-height: .92; margin: 0 0 .12em; letter-spacing: -.02em; white-space: nowrap; }
 .hello p { max-width: 34em; font-size: clamp(16px, 2.3vh, 20px); line-height: 1.4; }
-.stretch > span { display: inline-block; }
+.stretch > span { display: inline-block; } .stretch > .gap { min-width: .34em; }
 
 .flow { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-bottom: clamp(12px, 2.4vh, 26px); container-type: size; }
 .fan { position: relative; min-height: 0; perspective: 900px; cursor: grab; touch-action: pan-y; user-select: none; }
@@ -103,12 +103,12 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
 .requests { padding-bottom: clamp(80px, 13vh, 150px); } .requests h2 { font-size: clamp(42px, 8vw, 116px); line-height: .95; margin: 0 0 .3em; } .requests .cta { margin-top: 26px; }
 
 .extras { margin-top: clamp(56px, 9vh, 110px); padding: clamp(56px, 10vh, 120px) 0; background: #1c2170; color: #fff; }
-.faq, .sides { max-width: 1360px; margin: 0 auto; padding: 0 var(--edge); box-sizing: border-box; }
+.faq, .featured { max-width: 1360px; margin: 0 auto; padding: 0 var(--edge); box-sizing: border-box; }
 .faq dl { margin: 0; display: grid; gap: clamp(30px, 6vh, 60px); } .faq dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px clamp(20px, 4vw, 64px); }
 .faq dt { font: 800 clamp(26px, 3vw, 45px)/1.06 var(--display); color: #ff7a5c; text-wrap: balance; } .faq dd { max-width: 29em; font-size: clamp(19px, 1.75vw, 26px); line-height: 1.42; text-wrap: pretty; }
-.sides { margin-top: clamp(64px, 12vh, 140px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); }
-.sides article { display: flex; flex-direction: column; gap: 20px; min-height: min(62vh, 520px); box-sizing: border-box; padding: clamp(24px, 3vw, 46px); border-radius: 10px; background: #f0b93a; color: #1b1147; } .sides article + article { background: #ff7a5c; }
-.app .sides h2, .app .sides p { color: inherit; } .sides h2 { margin: 0; font: 800 clamp(34px, 4.3vw, 66px)/1 var(--display); } .sides p { font-weight: 700; } .sides h2 + p { margin-top: auto; font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; line-height: 1.42; text-wrap: pretty; }
+.featured { margin-bottom: clamp(72px, 13vh, 150px); } .featured > h2 { margin: 0 0 .75em; font-size: clamp(38px, 5.4vw, 76px); line-height: 1; font-stretch: 125%; }
+.featured ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
+.app .featured h3 { margin: 0 0 14px; color: #f0b93a; font: 800 clamp(26px, 2.7vw, 40px)/1.06 var(--display); } .featured b { font-size: clamp(18px, 1.45vw, 21px); } .app .featured p { margin: 6px 0 0; color: inherit; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.45; text-wrap: pretty; }
 .player:focus { outline: none; }
 .again { min-height: 32px; } @media (hover: hover) { .again:hover { text-decoration: underline; } }
 .meeting, .meeting body { overflow: hidden; }
@@ -133,7 +133,7 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
   .player { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; }
   header { min-height: 60px; } .stage { order: 1; height: calc(100dvh - var(--dock) - 98px); min-height: 400px; } .list { order: 2; margin-top: 44px; }
   .list li { flex: none; height: 64px; } .list .cover { width: 48px; }
-  .hello h1 { font-size: clamp(50px, 15.5vw, 120px); } .sleeve { --size: min(calc(100cqh - 112px), 52cqw, 330px); }
+  .hello h1 { font-size: clamp(38px, 11.6vw, 96px); } .sleeve { --size: min(calc(100cqh - 112px), 52cqw, 330px); }
   .dock { grid-template: 1fr 1fr / minmax(0, 1fr) auto; gap: 0 12px; padding: 8px var(--edge); } .side { grid-column: 1 / -1; justify-content: space-between; }
   .what > .disc { width: 50px; } .sound { flex: 1; min-height: 46px; }
 }
@@ -142,7 +142,7 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
   .what { gap: 10px; } .what > span:last-child > span { display: none; } .what > span:last-child > strong { white-space: normal; font-size: 17px; line-height: 1.15; }
   .keys { gap: 2px; } .keys .main { width: 52px; height: 52px; }
   .sound { padding: 0 12px; }
-  .faq dl div, .sides { grid-template-columns: minmax(0, 1fr); } .sides article { min-height: 0; }
+  .faq dl div, .featured ul { grid-template-columns: minmax(0, 1fr); }
   .act { margin-left: 0; } .about { padding-block: 22px; } .intro .about h1 { margin: 26px 0 20px; } .foot { padding-top: 24px; gap: 12px 40px; }
   .note { grid-template-columns: 92px minmax(0, 1fr); gap: 34px; padding-right: 0; }
 }
@@ -163,6 +163,8 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
   .sleeve.front .disc, .running .what > .disc { animation: spin 3.2s linear infinite; }
   .running .bars i { animation: hop .9s ease-in-out infinite; } .bars i:nth-child(2) { animation-delay: -.35s !important; } .bars i:nth-child(3) { animation-delay: -.6s !important; } .bars i:nth-child(4) { animation-delay: -.15s !important; }
   .nudge { animation: nudge .6s 2.2s; }
-  @supports (animation-timeline: view()) { .faq dl div, .sides article { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; } }
+  @supports (animation-timeline: view()) { .faq dl div, .featured li { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .slate { display: none; } }
+/* On the shortest phones the way in comes before the small print. */
+@media (max-width: 560px) and (max-height: 720px) { .act { order: -1; } }

@@ -8,11 +8,12 @@ const QUESTIONS = [
   ['So, what do you do?', 'I’m an AI/ML engineer. I look for small daily annoyances and give them more engineering than they were expecting.'],
   ['And all this?', 'Eight of those annoyances, each now a website you can poke at. I promise there is no slide deck.'],
   ['Why is it a music player?', 'Because “please see my list of links” has never made anyone put their headphones on.'],
-  ['What about after work?', 'Photos, videos and long opinions about lighting. Also badminton, where the lighting is terrible and I go anyway.'],
+  ['What about after work?', 'Photos, videos and badminton. Either a shutter or a shuttle. Basically, I spend my free time trying to get a good shot.'],
 ];
-const SIDES = [
-  ['Side A, weekdays', 'Asks a computer the same thing nine different ways.', 'Eight of those conversations went well enough to become websites. The ninth way is usually the one that works.'],
-  ['Side B, weekends', 'Asks a friend to stand slightly to the left.', 'Photography, videography, cinematography. Different equipment, same habit: keep adjusting until it finally looks like what was in my head.'],
+const FEATURED = [
+  ['LunarTree', 'AI Engineer Intern, Bangalore', 'Built an MCP server and ways to test how well large language models answer.'],
+  ['IIM Indore', 'Research Intern', 'Worked on time-series forecasting for BharatGen, comparing models across many kinds of data.'],
+  ['NMIMS Indore', 'Computer Science Engineering', 'Graduating in 2027. CGPA 9.67.'],
 ];
 
 export default () => (
@@ -27,8 +28,11 @@ export default () => (
       </div>
     </section>
     <div className="extras">
+      <section className="featured">
+        <Heading level={2} type="display-2" color="inherit">Also featured on</Heading>
+        <ul>{FEATURED.map(([place, role, text]) => <li key={place}><h3>{place}</h3><b>{role}</b><p>{text}</p></li>)}</ul>
+      </section>
       <section className="faq" aria-label="Questions"><dl>{QUESTIONS.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl></section>
-      <section className="sides" aria-label="Two sides of Yashvi">{SIDES.map(([side, title, text]) => <article key={side}><p>{side}</p><h2>{title}</h2><p>{text}</p></article>)}</section>
     </div>
     <section className="requests">
       <Heading level={2} type="display-1" color="inherit">Now taking requests.</Heading>

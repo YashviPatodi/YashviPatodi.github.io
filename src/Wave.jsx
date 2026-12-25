@@ -40,5 +40,5 @@ export function Stretch({children}) {
       all.forEach((el, i) => { const want = 100 + 42 * Math.sin(t / 900 - i * .75) + (now ? (now[i] - .35) * 40 : 0); w[i] += (Math.max(50, Math.min(150, want)) - w[i]) * .12; el.style.fontStretch = w[i].toFixed(1) + '%'; });
     });
   }, []);
-  return <><span className="sr">{children}</span><span className="stretch" ref={ref} aria-hidden="true">{[...children].map((c, i) => <span key={i}>{c === ' ' ? '\u00a0' : c}</span>)}</span></>;
+  return <><span className="sr">{children}</span><span className="stretch" ref={ref} aria-hidden="true">{[...children].map((c, i) => <span key={i} className={c === ' ' ? 'gap' : undefined}>{c === ' ' ? '\u00a0' : c}</span>)}</span></>;
 }

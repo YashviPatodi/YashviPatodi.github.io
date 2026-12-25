@@ -1,10 +1,10 @@
-# No Skips
+# Volume One
 
 The portfolio of Yashvi Patodi, AI/ML engineer, presented as a music album. Every track is a project, and playing one opens its working website.
 
 **[Open the site](https://yashvipatodi.github.io/)**
 
-![The home page of the album](public/img/share.jpg)
+![The home page of the album](public/img/volume-one.jpg)
 
 ## Run it locally
 
