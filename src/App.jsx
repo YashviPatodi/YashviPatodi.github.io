@@ -5,7 +5,7 @@ import Intro, {met} from './Intro.jsx';
 import Notes from './Notes.jsx';
 import Stage from './Stage.jsx';
 import {Wave} from './Wave.jsx';
-import {music, ready, wake} from './music.js';
+import {music, ready, readyAll, wake} from './music.js';
 import {LINKEDIN, LOBBY, PROJECTS, calm} from './projects.js';
 
 const QUIET = 'no-music';
@@ -25,7 +25,7 @@ export default function App() {
     return () => { removeEventListener('pointerup', first); removeEventListener('click', first); };
   }, [intro, awake, wanted]);
   // Songs load ahead: the home song during the introduction, a project's when someone reaches for it.
-  useEffect(() => { if (wanted) ready('lobby'); }, []);
+  useEffect(() => { if (wanted) { ready('lobby'); readyAll(['lobby', ...PROJECTS.map(p => p.id)]); } }, []);
   const reach = e => { const id = wanted && (e.target.closest?.('[data-id]')?.dataset.id || (e.target.closest?.('.fan') && document.querySelector('.front')?.dataset.cover)); if (id) ready(id); };
 
   const setSound = on => {

@@ -1,10 +1,15 @@
 // One recording per project, plus `lobby` for the home page. Sources and licence: MUSIC.md.
 const early = new Map(); // Files fetched ahead of time, until they are played.
-const download = id => fetch(`./songs/${id}.mp3`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); });
+const download = id => fetch(`./songs/${id}.mp3`, {priority: 'high'}).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); });
 /** Fetches a song before it is needed, so it starts at once. */
 export function ready(id) {
-  if (early.has(id) || shelf.has(id)) return;
-  const file = download(id); file.catch(() => early.delete(id)); early.set(id, file);
+  if (early.has(id) || shelf.has(id)) return early.get(id);
+  const file = download(id); file.catch(() => early.delete(id)); early.set(id, file); return file;
+}
+/** Fetches the rest one at a time. Phones and data savers are left alone: they fetch a song when it is picked. */
+export async function readyAll(ids) {
+  if (navigator.connection?.saveData || !matchMedia('(hover: hover)').matches) return;
+  for (const id of ids) try { await ready(id); } catch { return; }
 }
 const load = id => { const file = early.get(id) || download(id); early.delete(id); return file.then(b => ctx.decodeAudioData(b)); };
 
