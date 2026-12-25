@@ -2,14 +2,10 @@ import {useEffect, useRef, useState} from 'react';
 import {Link} from '@astryxdesign/core/Link';
 import {LINKEDIN, calm} from './projects.js';
 
-const KEY = 'met-yashvi';
-/** True once this visitor has been through the introduction. */
-export const met = () => { try { return !!localStorage.getItem(KEY); } catch { return false; } };
-
-/** The first thing a new visitor sees. `titled` plays the opening title before the page; a click or a key moves past it. */
+/** The first thing a visitor sees, every time the site opens. `titled` plays the opening title before the page; a click or a key moves past it. */
 export default function Intro({titled, onLeave, onDone}) {
   const [title, setTitle] = useState(titled && !calm.matches), [leaving, setLeaving] = useState(false), box = useRef(null);
-  const leave = () => { try { localStorage.setItem(KEY, '1'); } catch { /* Private window: they will simply meet again. */ } onLeave(); setLeaving(true); };
+  const leave = () => { onLeave(); setLeaving(true); };
 
   useEffect(() => { box.current.focus({preventScroll: true}); }, [title]);
   useEffect(() => { if (title) { const t = setTimeout(() => setTitle(false), 2300); return () => clearTimeout(t); } }, [title]);

@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Link} from '@astryxdesign/core/Link';
 import {Bars, Cover, Disc, Icon} from './Cover.jsx';
-import Intro, {met} from './Intro.jsx';
+import Intro from './Intro.jsx';
 import Notes from './Notes.jsx';
 import Stage from './Stage.jsx';
 import {Wave} from './Wave.jsx';
@@ -12,7 +12,7 @@ const QUIET = 'no-music';
 const quiet = () => { try { return !!localStorage.getItem(QUIET); } catch { return false; } };
 
 export default function App() {
-  const [now, setNow] = useState(null), [playing, setPlaying] = useState(false), [wanted, setWanted] = useState(() => !quiet()), [awake, setAwake] = useState(false), [intro, setIntro] = useState(() => met() ? null : 'first');
+  const [now, setNow] = useState(null), [playing, setPlaying] = useState(false), [wanted, setWanted] = useState(() => !quiet()), [awake, setAwake] = useState(false), [intro, setIntro] = useState('first');
   const sound = wanted && awake, top = useRef(null), running = now ? playing : sound, look = now || LOBBY;
   useEffect(() => { music({song: now?.id || 'lobby', running, sound}); }, [now, running, sound]);
 
