@@ -11,6 +11,10 @@ import {LINKEDIN, RESUME, LOBBY, PROJECTS, calm} from './projects.js';
 const QUIET = 'no-music';
 const quiet = () => { try { return !!localStorage.getItem(QUIET); } catch { return false; } };
 
+// The album always opens from its top: a refresh would otherwise bring back the old place on the page, out of sight behind the introduction.
+history.scrollRestoration = 'manual';
+const toTop = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); scrollTo({top: 0, behavior: 'instant'}); };
+
 export default function App() {
   const [now, setNow] = useState(null), [playing, setPlaying] = useState(false), [wanted, setWanted] = useState(() => !quiet()), [awake, setAwake] = useState(false), [intro, setIntro] = useState('first');
   const sound = wanted && awake, top = useRef(null), running = now ? playing : sound, look = now || LOBBY;
@@ -49,7 +53,7 @@ export default function App() {
   const toggle = () => now ? setPlaying(!playing) : play(PROJECTS[0]);
 
   return (<>
-    {intro && <Intro titled={intro === 'first'} onLeave={() => { if (wanted) hello(); }} onDone={() => setIntro(null)} />}
+    {intro && <Intro titled={intro === 'first'} onLeave={() => { toTop(); if (wanted) hello(); }} onDone={() => setIntro(null)} />}
     <div inert={!!intro} onPointerOver={reach} onFocus={reach} className={`app ${running ? 'running' : ''} ${sound ? 'loud' : ''}`} style={{'--room': look.room, '--ink': look.ink}}>
       <main>
         <section className="player" ref={top} tabIndex={-1} aria-label="The album">
