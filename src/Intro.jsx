@@ -8,7 +8,7 @@ export default function Intro({titled, onLeave, onDone}) {
   const leave = () => { onLeave(); setLeaving(true); };
 
   useEffect(() => { box.current.focus({preventScroll: true}); }, [title]);
-  useEffect(() => { if (title) { const t = setTimeout(() => setTitle(false), 2300); return () => clearTimeout(t); } }, [title]);
+  useEffect(() => { if (title) { const t = setTimeout(() => setTitle(false), 1150); return () => clearTimeout(t); } }, [title]);
   useEffect(() => { if (leaving) { const t = setTimeout(onDone, calm.matches ? 0 : 560); return () => clearTimeout(t); } }, [leaving]);
 
   return (
@@ -17,8 +17,8 @@ export default function Intro({titled, onLeave, onDone}) {
       {!title && (
         <div className={`about ${titled ? 'opens' : ''}`}>
           <p className="name">Yashvi Patodi, AI/ML engineer</p>
-          <h1><span>I teach computers</span> <span>to pay attention.</span></h1>
-          <p className="say">I built these AI projects and turned them into an album. Every one of them is live, so pick a track and try to break it.</p>
+          <h1><span>I teach</span> <span>computers</span> <span>to pay attention.</span></h1>
+          <p className="say">I built these projects and turned them into an album. I could tell you they all work. I’d rather you tried to break one.</p>
           <div className="act"><button className="go" onClick={leave}>Play the album</button><Link className="more" href={LINKEDIN} target="_blank" rel="noopener" color="inherit" isStandalone>LinkedIn</Link></div>
         </div>)}
     </div>

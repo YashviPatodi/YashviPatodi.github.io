@@ -59,9 +59,10 @@ export default function App() {
         <section className="player" ref={top} tabIndex={-1} aria-label="The album">
           <div className="grooves" aria-hidden="true" />
           <header>
-            <span className="name">Yashvi Patodi</span>
+            <span className={now ? 'name' : 'name home'}>Yashvi Patodi</span>
             <nav aria-label="Main"><button className="again" onClick={() => setIntro('again')}>About</button><Link href="#notes" color="inherit" isStandalone>Track notes</Link><Link href="#experience" color="inherit" isStandalone>Experience</Link><Link href={RESUME} target="_blank" rel="noopener" color="inherit" isStandalone>Resume</Link><Link href={LINKEDIN} target="_blank" rel="noopener" color="inherit" isStandalone>LinkedIn</Link></nav>
           </header>
+          <h2 className="lab"><Icon name="tracks" />Tracklist</h2>
           <ol className="list" aria-label="Tracks">{PROJECTS.map((p, i) => (
             <li key={p.id}><button data-id={p.id} aria-current={now === p || undefined} onClick={() => play(p)} aria-label={`Play ${p.title}, ${p.name}`}>
               <span className="no">{now === p ? <Bars /> : <><b>{i + 1}</b><Icon name="play" /></>}</span><Cover p={p} /><span className="t"><strong>{p.title}</strong><span>{p.name}</span></span>
