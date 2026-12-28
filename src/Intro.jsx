@@ -18,13 +18,8 @@ export default function Intro({titled, onLeave, onDone}) {
         <div className={`about ${titled ? 'opens' : ''}`}>
           <p className="name">Yashvi Patodi, AI/ML engineer</p>
           <h1><span>I teach computers</span> <span>to pay attention.</span></h1>
-          <p className="say">This album is eight small experiments in noticing: what people meant, what changed quietly, what everyone else scrolled past. They’re all live, so go ahead and press things.</p>
-          <div className="foot">
-            <p><b>Studying</b>Computer Science Engineering, NMIMS Indore, 2027</p>
-            <p><b>Interned at</b>LunarTree, IIM Indore</p>
-            <p><b>Always in the bag</b>Python, PyTorch, RAG, MCP, FastAPI, React</p>
-            <div className="act"><button className="go" onClick={leave}>Play the album</button><Link className="more" href={LINKEDIN} target="_blank" rel="noopener" color="inherit" isStandalone>LinkedIn</Link></div>
-          </div>
+          <p className="say">I built these AI projects and turned them into an album. Every one of them is live, so pick a track and try to break it.</p>
+          <div className="act"><button className="go" onClick={leave}>Play the album</button><Link className="more" href={LINKEDIN} target="_blank" rel="noopener" color="inherit" isStandalone>LinkedIn</Link></div>
         </div>)}
     </div>
   );

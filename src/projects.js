@@ -29,6 +29,7 @@ export const PROJECTS = [
     plain: 'Photograph a dish, get the recipe, and swap out whatever you do not eat.'},
 ];
 export const LOBBY = {room: '#1c2170', ink: LIGHT};
+export const RESUME = './Yashvi_Patodi_Resume.pdf';
 export const LINKEDIN = 'https://www.linkedin.com/in/yashvipatodi/';
 
 /** Next to the project websites, on the same address, the screen runs the real ones and can scroll them. Browsers forbid that anywhere else, so other places get a full-length picture. */

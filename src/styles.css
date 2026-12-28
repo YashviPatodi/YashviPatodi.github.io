@@ -92,7 +92,9 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
 .app .cta { display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 20px; border-radius: 8px; background: var(--ink); color: var(--room); font-weight: 700; white-space: nowrap; text-decoration: none; transition: transform .15s; }
 .app .cta:hover { transform: translateY(-2px); }
 
-.notes, .requests { padding: clamp(56px, 9vh, 110px) var(--edge) 0; max-width: 1360px; margin: 0 auto; box-sizing: border-box; }
+/* Below the player every section keeps a colour of its own, whatever is playing. */
+.notes, .requests { padding: clamp(56px, 10vh, 120px) max(var(--edge), calc(50% - 680px + var(--edge))); color: #1b1147; } .notes { background: #fff3dc; } .requests { background: #ff7a5c; } .notes :focus-visible, .requests :focus-visible { outline-color: #1b1147; }
+.app .requests .cta:not(.plain) { background: #1b1147; color: #fff; }
 .notes > h2 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1; margin: 0 0 .6em; font-stretch: 125%; }
 .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 14px clamp(20px, 4vw, 64px); }
 .tracks a { text-decoration: none; }
@@ -102,13 +104,20 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
 .words { display: grid; gap: 3px; line-height: 1.45; } .words strong { font: 800 23px/1.15 var(--display); } .words em { font-style: normal; font-weight: 600; } .words u { margin-top: 5px; font-weight: 700; text-underline-offset: 4px; }
 .requests { padding-bottom: clamp(80px, 13vh, 150px); } .requests h2 { font-size: clamp(42px, 8vw, 116px); line-height: .95; margin: 0 0 .3em; } .requests .cta { margin-top: 26px; }
 
-.extras { margin-top: clamp(56px, 9vh, 110px); padding: clamp(56px, 10vh, 120px) 0; background: #1c2170; color: #fff; }
-.faq, .featured { max-width: 1360px; margin: 0 auto; padding: 0 var(--edge); box-sizing: border-box; }
+.extras { padding: clamp(56px, 10vh, 120px) 0; background: #1c2170; color: #fff; }
+.faq, .featured > div { max-width: 1360px; margin: 0 auto; padding: 0 var(--edge); box-sizing: border-box; }
 .faq dl { margin: 0; display: grid; gap: clamp(30px, 6vh, 60px); } .faq dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px clamp(20px, 4vw, 64px); }
 .faq dt { font: 800 clamp(26px, 3vw, 45px)/1.06 var(--display); color: #ff7a5c; text-wrap: balance; } .faq dd { max-width: 29em; font-size: clamp(19px, 1.75vw, 26px); line-height: 1.42; text-wrap: pretty; }
-.featured { margin-bottom: clamp(72px, 13vh, 150px); } .featured > h2 { margin: 0 0 .75em; font-size: clamp(38px, 5.4vw, 76px); line-height: 1; font-stretch: 125%; }
-.featured ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
-.app .featured h3 { margin: 0 0 14px; color: #f0b93a; font: 800 clamp(26px, 2.7vw, 40px)/1.06 var(--display); } .featured b { font-size: clamp(18px, 1.45vw, 21px); } .app .featured p { margin: 6px 0 0; color: inherit; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.45; text-wrap: pretty; }
+/* Each place is a concert ticket: the notches are cut out where the stub tears off. */
+.featured { padding: clamp(56px, 10vh, 120px) 0; background: #f0b93a; color: #1b1147; } .featured :focus-visible { outline-color: #1b1147; }
+.featured h2 { margin: 0 0 .65em; font-size: clamp(38px, 5.4vw, 76px); line-height: 1; font-stretch: 125%; }
+.featured ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.featured li { --cut: 78px; display: flex; flex-direction: column; box-sizing: border-box; padding: 26px 26px 0; border-radius: 10px; background: #fff; font-size: 16px; line-height: 1.45; mask: radial-gradient(circle 11px at 0 calc(100% - var(--cut)), #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - var(--cut)), #0000 97%, #000) 100% 0 / 51% 100% no-repeat; }
+.app .featured h3 { margin: 0 0 8px; color: inherit; font: 800 clamp(26px, 2.3vw, 33px)/1.06 var(--display); } .featured b { font-size: 17px; } .app .featured li p { margin: 8px 0 24px; color: inherit; font-size: 16px; line-height: 1.45; text-wrap: pretty; white-space: pre-line; }
+.stub { margin: auto 0 0; height: var(--cut); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 2px dashed #1b114766; } .stub strong { font: 800 17px/1.2 var(--display); }
+.kit { margin-top: clamp(28px, 5vh, 44px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; } .app .kit p { margin: 0; color: inherit; font-size: 17px; line-height: 1.45; } .kit b { margin-right: 12px; } .app .kit .cta { background: #1b1147; color: #fff; }
+.requests .cta + .cta { margin-left: 8px; }
+.app .cta.plain { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .player:focus { outline: none; }
 .again { min-height: 32px; } @media (hover: hover) { .again:hover { text-decoration: underline; } }
 .meeting, .meeting body { overflow: hidden; }
@@ -119,16 +128,16 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
 .intro .title p { font-size: clamp(20px, 2.2vw, 32px); font-weight: 600; } .title strong { display: block; margin-top: .12em; font: 800 clamp(44px, 10.4vw, 168px)/1 var(--display); color: #ff7a5c; animation: widen 1.5s cubic-bezier(.2, .8, .25, 1); }
 .about { position: relative; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #ff7a5c; padding: clamp(26px, 5.2vh, 52px) clamp(22px, 5vw, 76px); }
 .intro .about .name { font: 800 clamp(20px, 1.7vw, 25px)/1.2 var(--display); font-stretch: 112%; white-space: normal; }
-.intro .about h1 { color: inherit; margin: clamp(26px, 6vh, 64px) 0 clamp(20px, 4vh, 42px); font: 800 clamp(46px, min(8.4vw, 19vh), 150px)/.95 var(--display); font-stretch: 104%; letter-spacing: -.015em; text-wrap: balance; } .about h1 span { display: inline-block; }
+.intro .about h1 { color: inherit; margin: auto 0 clamp(20px, 4vh, 42px); padding-top: clamp(26px, 6vh, 64px); font: 800 clamp(46px, min(8.4vw, 19vh), 150px)/.95 var(--display); font-stretch: 104%; letter-spacing: -.015em; text-wrap: balance; } .about h1 span { display: inline-block; }
 .intro .about .say { max-width: 35em; font-size: clamp(19px, 1.95vw, 30px); line-height: 1.42; text-wrap: pretty; }
-.foot { margin-top: auto; padding-top: 34px; display: flex; flex-wrap: wrap; align-items: end; gap: 18px 56px; } .intro .foot p { font-size: inherit; line-height: 1.42; } .foot b { display: block; }
-.act { display: flex; flex-wrap: wrap; gap: 14px; margin-left: auto; } .go, .intro .more { display: inline-flex; align-items: center; min-height: 52px; box-sizing: border-box; padding: 0 24px; border: 2px solid #1b1147; border-radius: 8px; font-weight: 700; font-size: inherit; white-space: nowrap; text-decoration: none; transition: transform .15s; } .go { background: #1b1147; color: #fff; } .go:hover, .intro .more:hover { transform: translateY(-2px); }
+.act { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(30px, 6vh, 60px); } .go, .intro .more { display: inline-flex; align-items: center; min-height: 52px; box-sizing: border-box; padding: 0 24px; border: 2px solid #1b1147; border-radius: 8px; font-weight: 700; font-size: inherit; white-space: nowrap; text-decoration: none; transition: transform .15s; } .go { background: #1b1147; color: #fff; } .go:hover, .intro .more:hover { transform: translateY(-2px); }
 .opens { animation: iris .9s cubic-bezier(.6, 0, .3, 1) backwards; }
 .about h1 span { animation: pull 1.35s .15s cubic-bezier(.3, .6, .2, 1) backwards; } .about h1 span + span { animation-delay: .32s; }
-.about .say { animation: rise .6s .75s backwards; } .foot { animation: rise .6s .95s backwards; }
+.about .say { animation: rise .6s .75s backwards; } .act { animation: rise .6s .95s backwards; }
 
 @media (min-width: 921px) and (max-width: 1240px) { .dock { grid-template-columns: minmax(0, 1fr) auto auto; gap: 18px; } .t strong { font-size: 16px; } .keys { gap: 4px; } .sound span span { display: none; } .what > .disc { width: 48px; } }
 @media (max-width: 920px) {
+  .featured ul { grid-template-columns: minmax(0, 1fr); }
   .app { --dock: 138px; }
   .player { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; }
   header { min-height: 60px; } .stage { order: 1; height: calc(100dvh - var(--dock) - 98px); min-height: 400px; } .list { order: 2; margin-top: 44px; }
@@ -142,8 +151,8 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
   .what { gap: 10px; } .what > span:last-child > span { display: none; } .what > span:last-child > strong { white-space: normal; font-size: 17px; line-height: 1.15; }
   .keys { gap: 2px; } .keys .main { width: 52px; height: 52px; }
   .sound { padding: 0 12px; }
-  .faq dl div, .featured ul { grid-template-columns: minmax(0, 1fr); }
-  .act { margin-left: 0; } .about { padding-block: 22px; } .intro .about h1 { margin: 26px 0 20px; } .foot { padding-top: 24px; gap: 12px 40px; }
+  .faq dl div { grid-template-columns: minmax(0, 1fr); }
+  .about { padding-block: 22px; } .intro .about h1 { margin-bottom: 20px; padding-top: 26px; }
   .note { grid-template-columns: 92px minmax(0, 1fr); gap: 34px; padding-right: 0; }
 }
 
@@ -166,5 +175,3 @@ nav { display: flex; gap: clamp(14px, 2vw, 30px); }
   @supports (animation-timeline: view()) { .faq dl div, .featured li { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .slate { display: none; } }
-/* On the shortest phones the way in comes before the small print. */
-@media (max-width: 560px) and (max-height: 720px) { .act { order: -1; } }
